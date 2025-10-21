@@ -1,0 +1,7 @@
+function login(){const u=document.getElementById('usuario').value;const s=document.getElementById('senha').value;const m=document.getElementById('mensagem');if(u==='admin'&&s==='123'){window.location.href='dashboard.html';}else{m.innerText='Usuário ou senha inválidos!';}}
+function logout(){window.location.href='index.html';}
+let produtos=[];let vendas=[];
+function adicionarProduto(){const n=document.getElementById('nomeProduto').value;const q=document.getElementById('quantidadeProduto').value;if(n&&q>0){produtos.push({nome:n,quantidade:parseInt(q)});atualizarProdutos();}}
+function registrarVenda(){const n=document.getElementById('produtoVendido').value;const q=parseInt(document.getElementById('quantidadeVendida').value);const p=produtos.find(x=>x.nome===n);if(p&&p.quantidade>=q){p.quantidade-=q;vendas.push({nome:n,quantidade:q});atualizarProdutos();atualizarVendas();}else{alert('Produto inexistente ou quantidade insuficiente!');}}
+function atualizarProdutos(){const l=document.getElementById('listaProdutos');const t=document.getElementById('totalProdutos');if(!l)return;l.innerHTML='';produtos.forEach(p=>{const li=document.createElement('li');li.textContent=`${p.nome} - ${p.quantidade} un.`;l.appendChild(li);});if(t)t.textContent=produtos.length;}
+function atualizarVendas(){const l=document.getElementById('listaVendas');const t=document.getElementById('totalVendas');if(!l)return;l.innerHTML='';vendas.forEach(v=>{const li=document.createElement('li');li.textContent=`${v.nome} - ${v.quantidade} un.`;l.appendChild(li);});if(t)t.textContent=vendas.length;}
